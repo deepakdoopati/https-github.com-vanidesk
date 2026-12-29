@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaniDesk — Simple Free AI Voice Assistant &amp; Calling Hub</title>
+  <meta name="description" content="A super-simple, 100% free browser-based AI voice employee &amp; telecalling hub supporting 7 Indian languages and English. Test by voice, manage leads, run campaigns, and follow up on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234f46e5'/%3E%3Cpath d='M22 26c0-5.5 4.5-10 10-10s10 4.5 10 10v8c0 5.5-4.5 10-10 10s-10-4.5-10-10v-8z' fill='%23ffffff'/%3E%3Cpath d='M16 34c0 8.8 7.2 16 16 16s16-7.2 16-16' stroke='%23a5b4fc' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cline x1='32' y1='50' x2='32' y2='56' stroke='%23a5b4fc' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="auth-root" class="hidden"></div>
+  <div id="app" class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">VaniDesk</div>
+          <div class="brand-tag">Free AI Calling</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="desktop-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip" id="sidebar-user-chip"></div>
+        <div class="free-badge-card">
+          <div class="free-badge-top">
+            <span class="pulse-dot"></span>
+            <span id="sidebar-brain-label">Free Built-in AI</span>
+          </div>
+          <div class="free-badge-sub" id="sidebar-cost-label">₹0 cost · Works offline</div>
+        </div>
+        <button class="btn btn-primary btn-block" id="sidebar-test-btn" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Try Free Test Call
+        </button>
+        <button class="btn btn-ghost btn-sm btn-block" id="sidebar-signout-btn" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <div id="impersonation-bar" class="impersonation-bar hidden"></div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              </svg>
+            </div>
+            <span class="brand-name">VaniDesk</span>
+          </div>
+          <div class="topbar-search-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="global-search" class="topbar-search" placeholder="Search leads, agents, or calls..." aria-label="Search leads, agents, or calls" />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="lang-toggle" id="ui-lang-toggle" type="button" title="Switch English / తెలుగు" aria-label="Switch app language">
+            <span id="ui-lang-label">తెలుగు</span>
+          </button>
+          <button class="icon-chip" id="accessibility-toggle" type="button" title="Toggle large easy-read text" aria-label="Toggle large text">
+            <span>A+</span>
+          </button>
+          <button class="icon-chip" id="theme-toggle" type="button" title="Switch light or dark theme" aria-label="Switch theme">
+            <span id="theme-icon">☾</span>
+          </button>
+          <div class="status-pill" id="global-status-pill" title="Active system status">
+            <span class="pulse-dot"></span>
+            <span>Ready · Free Mode</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ordered Classic Scripts (work cleanly on both http://localhost and file://) -->
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+  <script src="integrations.js"></script>
+  <script src="ai-brain.js"></script>
+  <script src="voice-engine.js"></script>
+  <script src="admin-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
