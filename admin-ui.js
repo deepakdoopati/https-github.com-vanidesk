@@ -153,6 +153,11 @@
                 <input class="input" type="number" step="0.5" id="pf-rate" value="${esc(p.ratePerMin)}" />
               </div>
             </div>
+            <div class="field">
+              <label for="pf-google-id">Google Sign-In Client ID (Free — optional)</label>
+              <input class="input" id="pf-google-id" value="${esc(p.googleClientId || "")}" placeholder="1234567890-abcxyz.apps.googleusercontent.com" />
+              <div class="field-hint">Get a free OAuth Client ID from <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a> → add your Vercel URL to Authorized JavaScript Origins.</div>
+            </div>
             <div class="toggle-row">
               <div>
                 <div class="toggle-title">Allow Client Self-Signup</div>
@@ -320,6 +325,7 @@
       p.supportPhone = VD.normalizePhone(document.getElementById("pf-phone").value.trim()) || "+919000000000";
       p.defaultTrialCredits = Math.max(0, Number(document.getElementById("pf-credits").value) || 0);
       p.ratePerMin = Math.max(0.5, Number(document.getElementById("pf-rate").value) || 5);
+      p.googleClientId = (document.getElementById("pf-google-id").value || "").trim();
       p.allowSelfSignup = document.getElementById("pf-signup").checked;
       p.autoApproveTrial = document.getElementById("pf-auto").checked;
       VD.logAudit(VD.getCurrentUser().name, "Updated platform branding & onboarding settings");

@@ -195,6 +195,7 @@
         brandName: "VaniDesk",
         supportPhone: "+919000000000",
         supportEmail: "support@vanidesk.local",
+        googleClientId: "", // Paste your free Google Cloud OAuth Client ID (xxx.apps.googleusercontent.com)
         allowSelfSignup: true,
         autoApproveTrial: true,
         defaultTrialCredits: 250,
